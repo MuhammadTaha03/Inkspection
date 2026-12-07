@@ -1,0 +1,4 @@
+# Optional: PaddleOCR (CPU). Inkspection prefers it over Tesseract when it is installed.
+# If it fails to start on your machine, Inkspection falls back to Tesseract and says so in the case's Agents tab.
+paddlepaddle>=2.6
+paddleocr>=2.7

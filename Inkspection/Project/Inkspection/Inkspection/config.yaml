@@ -1,0 +1,61 @@
+# Inkspection configuration.
+# Every threshold the system uses lives here, so experiments are reproducible
+# and nothing is hidden inside the code.
+
+seed: 42
+
+paths:
+  storage: storage          # uploaded cases and their artifacts
+  models: models            # trained fusion models
+  results: results          # benchmark runs
+  cache: results/cache      # cached agent outputs (re-used across benchmark runs)
+
+ocr:
+  engine: auto              # auto | paddle | easyocr | tesseract   (auto = first one installed, in that order)
+  tesseract_cmd: ""         # full path to tesseract.exe if it is not on PATH (Windows installs are found automatically)
+  language: en
+  min_confidence: 0.60      # words below this are treated as "possible misread"
+  upscale_min_short_side: 1000
+
+orchestrator:
+  deskew_max_degrees: 10
+
+vision:
+  ela_qualities: [90, 75]
+  noise_window: 16
+  jpeg_ghost_qualities: [55, 60, 65, 70, 75, 80, 85, 90, 95]
+  copymove:
+    block: 8
+    stride: 2
+    min_pairs: 6             # block pairs that must share one shift vector
+    min_shift: 24            # pixels; smaller shifts are neighbouring glyphs
+    # a match also needs near-identical pixels (difference well below the page's scan noise),
+    # because receipts naturally repeat the same glyphs everywhere
+  region_threshold: 0.55
+
+typography:
+  z_threshold: 2.5           # robust z-score at which a word starts to look anomalous
+  min_line_peers: 3
+
+semantic:
+  amount_tolerance: 0.02     # currency units
+  rounding_tolerance: 0.05   # cash rounding (e.g. to 5 cents)
+  tax_rates: [0.0, 0.06, 0.08, 0.10, 0.16, 0.17]   # plausible rates for your locale; edit as needed
+  tax_rate_tolerance: 0.006
+  max_future_days: 1
+
+adjudicator:
+  target_recall: 0.95        # Review threshold is chosen on validation data to reach this recall
+  high_risk_precision: 0.90  # High-risk threshold is chosen on validation data to reach this precision
+  fallback_review_threshold: 0.35   # used only when no trained model exists
+  fallback_high_threshold: 0.70
+
+report:
+  llm:
+    enabled: false           # set true and export GEMINI_API_KEY to let an LLM reword the report
+    provider: gemini
+    model: gemini-2.0-flash
+
+benchmark:
+  bootstrap_samples: 1000
+  iou_thresholds: [0.3, 0.5]

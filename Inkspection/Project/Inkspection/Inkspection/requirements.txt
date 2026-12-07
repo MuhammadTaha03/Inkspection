@@ -1,0 +1,15 @@
+# Core (CPU only). Python 3.10 - 3.12 recommended (3.11 is the safest choice for PaddleOCR).
+numpy>=1.24
+opencv-python-headless>=4.8
+pillow>=10.0
+scikit-learn>=1.3
+scipy>=1.10
+pyyaml>=6.0
+starlette>=0.40
+uvicorn>=0.27
+python-multipart>=0.0.9
+pytesseract>=0.3.10
+pymupdf>=1.23            # PDF uploads
+
+# Better OCR (optional, larger download). Inkspection uses it automatically when installed:
+#   pip install -r requirements-paddle.txt

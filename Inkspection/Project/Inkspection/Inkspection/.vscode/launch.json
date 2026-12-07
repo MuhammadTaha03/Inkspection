@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Run Inkspection", "type": "debugpy", "request": "launch", "module": "inkspection.api", "args": ["--open"], "cwd": "${workspaceFolder}" },
+    { "name": "Benchmark: Find It Again!", "type": "debugpy", "request": "launch", "module": "inkspection.bench.run", "args": ["--data", "data/findit"], "cwd": "${workspaceFolder}" },
+    { "name": "Benchmark: synthetic", "type": "debugpy", "request": "launch", "module": "inkspection.bench.run", "args": ["--data", "data/synthetic"], "cwd": "${workspaceFolder}" },
+    { "name": "Generate synthetic receipts", "type": "debugpy", "request": "launch", "module": "inkspection.synth.make_dataset", "args": ["--out", "data/synthetic", "--n", "500"], "cwd": "${workspaceFolder}" }
+  ]
+}

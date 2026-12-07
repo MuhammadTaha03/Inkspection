@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/*
+!data/README.md
+storage/*
+!storage/.gitkeep
+results/cache/
+models/*.pkl
+.DS_Store
